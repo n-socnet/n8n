@@ -27,6 +27,13 @@ export class CreateWorkflowStepExecution1784890100000 implements MigrationInterf
 							'Step outputs, persisted without inspection and reloaded as downstream inputs. Shape is step-type-specific.',
 					},
 					{
+						name: 'output_sources',
+						type: 'jsonb',
+						isNullable: true,
+						comment:
+							'Where the items in `outputs` came from, per slot. Only a loop node writes it: it emits items other steps made. See `StepOutputSources`.',
+					},
+					{
 						name: 'error',
 						type: 'jsonb',
 						isNullable: true,
